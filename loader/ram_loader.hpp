@@ -6,6 +6,8 @@
 #include "../src/memoria.hpp"
 #include <cstdint>
 
+using namespace std;
+
 /**
  * RAMLoader - Mapeamento e alocação de instruções e dados na RAM física (a partir de 512)
  * Integrante responsável: Integrante 6

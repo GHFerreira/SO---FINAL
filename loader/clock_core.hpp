@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+using namespace std;
+
 /**
  * ClockCore - Responsável pelo controle temporal da máquina e custos de hardware
  * Integrante responsável: Integrante 2

@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "../../defines.hpp"
 
+using namespace std;
+
 /**
  * ============================================================================
  * @brief Enumeração de Operações da ULA

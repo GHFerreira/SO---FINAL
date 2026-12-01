@@ -1,4 +1,5 @@
 #include "src/config.hpp"
+#include "src/logger.hpp"
 #include "src/simulador.hpp"
 #include <cstdlib>
 #include <iostream>
@@ -36,6 +37,13 @@ int main(int argc, char* argv[]) {
         };
     }
 
-    Simulador::executarLote(listaJobs, config);
+    try {
+        auto resultado = Simulador::executarLote(listaJobs, config);
+        auto pasta = Logger::salvar(config, listaJobs, resultado);
+        cout << "Resultados em " << pasta << '\n';
+    } catch (const exception& falha) {
+        cerr << "Erro: " << falha.what() << '\n';
+        return EXIT_FAILURE;
+    }
     return 0;
 }

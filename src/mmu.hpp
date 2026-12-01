@@ -9,6 +9,8 @@
 #include <unordered_map>
 #include <vector>
 
+using namespace std;
+
 struct ResultadoAcesso {
     uint16_t enderecoFisico = 0;
     bool faltaPagina = false;
@@ -32,7 +34,7 @@ struct RegiaoProcesso {
 class MMUBaseLimite : public MMU {
 private:
     Memoria& memoria;
-    std::unordered_map<int, RegiaoProcesso> regioes;
+    unordered_map<int, RegiaoProcesso> regioes;
 
 public:
     explicit MMUBaseLimite(Memoria& memoria);
@@ -56,8 +58,8 @@ struct EstatisticasMMU {
 class MMUPaginada : public MMU {
 private:
     struct ProcessoPaginado {
-        std::vector<uint16_t> imagem;
-        std::vector<int> quadros;
+        vector<uint16_t> imagem;
+        vector<int> quadros;
         EstatisticasMMU estatisticas;
     };
 
@@ -73,9 +75,9 @@ private:
     uint32_t tamanhoPagina;
     uint32_t mascaraDeslocamento;
     uint32_t enderecoInicioQuadros;
-    std::vector<Quadro> quadros;
-    std::unordered_map<int, ProcessoPaginado> processos;
-    std::unique_ptr<Substituicao> politica;
+    vector<Quadro> quadros;
+    unordered_map<int, ProcessoPaginado> processos;
+    unique_ptr<Substituicao> politica;
 
     ResultadoAcesso traduzirInterno(int pid, uint16_t enderecoLogico,
                                     bool escrita);
@@ -88,7 +90,7 @@ public:
                 uint32_t quantidadeQuadros,
                 PoliticaSubstituicao politicaSubstituicao);
 
-    void registrarProcesso(int pid, const std::vector<uint16_t>& imagem);
+    void registrarProcesso(int pid, const vector<uint16_t>& imagem);
     void removerProcesso(int pid);
     void limparProcessos();
     bool possuiProcesso(int pid) const;

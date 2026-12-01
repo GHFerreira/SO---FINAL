@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 enum class PoliticaEscalonamento {
     FCFS,
     SJN,
@@ -35,10 +37,10 @@ struct Config {
     bool ajudaSolicitada = false;
 
     static bool analisarArgumentos(int argc, char* argv[], Config& config,
-                                   std::vector<std::string>& arquivosJobs,
-                                   std::string& erro);
-    bool validarExecucaoFase42(std::string& erro) const;
-    static std::string textoAjuda();
+                                   vector<string>& arquivosJobs,
+                                   string& erro);
+    bool validarExecucaoFase42(string& erro) const;
+    static string textoAjuda();
 };
 
 #endif // CONFIG_HPP

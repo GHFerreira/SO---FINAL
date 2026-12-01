@@ -6,16 +6,18 @@
 #include <vector>
 #include <utility>
 
+using namespace std;
+
 /**
  * JobData - Estrutura que armazena os dados brutos de um Job lido do arquivo .txt
  */
 struct JobData {
     int id;
-    std::string nomeArquivo;
+    string nomeArquivo;
     int prioridade = 0;
     uint32_t burst = 0;
-    std::vector<uint16_t> instrucoes;
-    std::vector<std::pair<uint16_t, uint16_t>> variaveis; // {endereco_relativo, valor}
+    vector<uint16_t> instrucoes;
+    vector<pair<uint16_t, uint16_t>> variaveis; // {endereco_relativo, valor}
 };
 
 /**
@@ -23,7 +25,7 @@ struct JobData {
  */
 struct JobMetrics {
     int idJob;
-    std::string nomeJob;
+    string nomeJob;
     uint32_t instrucoesExecutadas;
     uint32_t acessosRAM;
     uint32_t acessosDisco;

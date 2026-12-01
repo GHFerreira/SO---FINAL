@@ -3,6 +3,8 @@
 
 #include <cstdint>
 
+using namespace std;
+
 // Processos 
 enum Opcodes {
     OP_LOAD  = 0x1, // Traz dado da Memória -> Registrador

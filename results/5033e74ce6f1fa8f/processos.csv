@@ -1,0 +1,4 @@
+pid,nome,prioridade,burst,fim,retorno,espera,exec,stall,stall_falta,stall_mmu,stall_barramento,trocas_contexto,faltas,status
+1,"job1_soma.txt",0,5,361,361,0,10,351,250,101,0,0,5,FINALIZADO
+2,"job2_vetor.txt",0,6,1340,1340,0,12,1328,450,878,0,0,9,FINALIZADO
+3,"job3_loop.txt",0,9,1442,1442,361,28,1053,700,353,0,1,14,FINALIZADO

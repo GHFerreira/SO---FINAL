@@ -7,6 +7,8 @@
 #include "../ula/ula.hpp"
 #include <cstdint>
 
+using namespace std;
+
 struct ResultadoPasso {
   bool instrucaoExecutada = false;
   bool faltaPagina = false;
@@ -107,7 +109,7 @@ public:
    * @brief Etapa de EXECUÇÃO (Execute).
    * Interpreta o opcode decodificado e comanda ULA / RegisterBank /
    * Interface de Memória para efetivar a ação da instrução.
-   * @throws std::runtime_error se o opcode for desconhecido.
+   * @throws runtime_error se o opcode for desconhecido.
    */
   /**
    * @brief Executa um ciclo de instrução completo (Fetch -> Decode -> Execute).

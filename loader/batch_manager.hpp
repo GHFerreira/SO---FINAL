@@ -4,6 +4,8 @@
 #include <vector>
 #include <string>
 
+using namespace std;
+
 /**
  * BatchManager - Gerenciador do ciclo de vida em lote, transição de jobs e reset de contexto
  * Integrante responsável: Integrante 7
@@ -11,7 +13,7 @@
 class BatchManager {
 public:
     // Executa uma lista sequencial de arquivos de jobs em lote
-    static void executarLote(const std::vector<std::string>& listaArquivosJobs);
+    static void executarLote(const vector<string>& listaArquivosJobs);
 };
 
 #endif // BATCH_MANAGER_HPP

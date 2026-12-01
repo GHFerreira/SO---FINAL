@@ -5,9 +5,11 @@
 #include <cstdint>
 #include <vector>
 
+using namespace std;
+
 class Memoria {
 private:
-    std::vector<uint16_t> ram;
+    vector<uint16_t> ram;
     uint32_t totalAcessos;
 
 public:

@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <string>
 
+using namespace std;
+
 enum class EstadoNucleo {
     OCIOSO,
     EXECUTANDO,
@@ -49,7 +51,7 @@ public:
     EstadoNucleo getEstado() const;
     const ContadoresNucleo& getContadores() const;
 
-    static std::string estadoParaTexto(EstadoNucleo estado);
+    static string estadoParaTexto(EstadoNucleo estado);
 };
 
 #endif // NUCLEO_HPP

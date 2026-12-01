@@ -8,6 +8,8 @@
 #include <string>
 #include <cstdint>
 
+using namespace std;
+
 class SistemaOperacional {
 private:
     Memoria memoria;
@@ -19,8 +21,8 @@ private:
      * @param jobInstrucoes Vetor de instruções (código do programa)
      * @param dadosIniciais Vetor com os valores iniciais das variáveis
      */
-    void carregarJob(const std::vector<uint16_t>& jobInstrucoes,
-                     const std::vector<uint16_t>& dadosIniciais);
+    void carregarJob(const vector<uint16_t>& jobInstrucoes,
+                     const vector<uint16_t>& dadosIniciais);
 
 public:
     SistemaOperacional();
@@ -32,9 +34,9 @@ public:
      * @param dados   Vetor com dados iniciais (variáveis)
      */
     void executarJob(int idJob,
-                     const std::string& nomeJob,
-                     const std::vector<uint16_t>& inst,
-                     const std::vector<uint16_t>& dados);
+                     const string& nomeJob,
+                     const vector<uint16_t>& inst,
+                     const vector<uint16_t>& dados);
 };
 
 #endif

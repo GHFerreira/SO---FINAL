@@ -1,0 +1,21 @@
+{
+  "cores": 1,
+  "policy": "fcfs",
+  "mode": "non-preemptive",
+  "quantum": 1,
+  "ctx_cost": 0,
+  "bits_offset": 4,
+  "frames": 8,
+  "replacement": "fifo",
+  "bus_contention": false,
+  "custo_ram": 1,
+  "custo_carga_job": 50,
+  "custo_falta": 50,
+  "semente": null,
+  "commit_base": "dc19ac10066eb4bce5927c0a124b3223b040aa2e",
+  "carga": [
+    {"nome": "job1_soma.txt", "hash": "be0f0c7a0d5010d5"},
+    {"nome": "job2_vetor.txt", "hash": "98d52a1aac3d42d9"},
+    {"nome": "job3_loop.txt", "hash": "94cb9155e635b130"}
+  ]
+}

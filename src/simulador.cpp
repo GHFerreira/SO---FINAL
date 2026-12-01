@@ -162,6 +162,12 @@ ResultadoSimulacao Simulador::executarLote(
     size_t processosConcluidos = 0;
     const size_t quantidadeProcessos = resultado.processos.size();
 
+    auto registrar = [&](const ExecucaoNucleo& execucao, const char* tipo,
+                         uint64_t inicio, uint64_t fim) {
+        int pid = resultado.processos[execucao.processo].pid;
+        resultado.eventos.push_back({inicio, fim, execucao.nucleo->getIdentificador(), pid, tipo});
+    };
+
     auto finalizarProcesso = [&](ExecucaoNucleo& execucao) {
         PCB& processo = resultado.processos[execucao.processo];
         if (nucleoDonoFaltaPagina == execucao.nucleo->getIdentificador()) {
@@ -177,6 +183,7 @@ ResultadoSimulacao Simulador::executarLote(
                               ? EstadoProcesso::ABORTADO
                               : EstadoProcesso::FINALIZADO;
         processo.cicloFim = static_cast<uint32_t>(tempoAtual);
+        registrar(execucao, execucao.houveErro ? "ABORT" : "HALT", tempoAtual, tempoAtual);
         const uint32_t retorno = processo.calcularTempoRetorno();
         const uint32_t tempoOcupado = processo.ciclosExecucao +
                                       processo.ciclosStall;
@@ -227,6 +234,12 @@ ResultadoSimulacao Simulador::executarLote(
             execucao.ciclosQuantum += passo.acessosRAM;
             processo.ciclosStall += passo.ciclosStall;
             if (passo.faltaPagina) {
+                registrar(execucao, "FAULT", tempoAtual, tempoAtual);
+                const auto substituicoes = mmu.obterEstatisticas(processo.pid).substituicoesPagina;
+                if (substituicoes > processo.substituicoesPagina) {
+                    registrar(execucao, "EVICT", tempoAtual, tempoAtual);
+                    processo.substituicoesPagina = substituicoes;
+                }
                 ++processo.acessosDisco;
             }
             if (passo.instrucaoExecutada) {
@@ -249,7 +262,12 @@ ResultadoSimulacao Simulador::executarLote(
             } else {
                 execucao.acessosBarramentoRestantes = 0;
                 execucao.terminaEm = tempoAtual + duracao;
+                if (passo.acessosRAM)
+                    registrar(execucao, "EXEC", tempoAtual, tempoAtual + passo.acessosRAM);
             }
+            if (passo.ciclosStall && (!config.contencaoBarramento || !passo.acessosRAM))
+                registrar(execucao, "STALL_FALTA_PAGINA", execucao.terminaEm - passo.ciclosStall,
+                          execucao.terminaEm);
         } catch (const exception& erro) {
             execucao.houveErro = true;
             execucao.mensagemErro = erro.what();
@@ -280,6 +298,7 @@ ResultadoSimulacao Simulador::executarLote(
             execucao.mensagemErro.clear();
             processo.estado = EstadoProcesso::EXECUTANDO;
             resultado.ordemExecucao.push_back(processo.pid);
+            registrar(execucao, "DISPATCH", tempoAtual, tempoAtual);
             cout << "\nDespachando PID " << processo.pid << " no nucleo "
                       << execucao.nucleo->getIdentificador() << ": "
                       << processo.nome << "\n";
@@ -296,14 +315,17 @@ ResultadoSimulacao Simulador::executarLote(
                 config.custoTrocaContexto > 0) {
                 execucao.evento = EventoNucleo::CONTEXTO;
                 execucao.terminaEm = tempoAtual + config.custoTrocaContexto;
+                registrar(execucao, "CONTEXTO", tempoAtual, execucao.terminaEm);
             } else {
                 execucao.nucleo->restaurarContexto(processo.contexto);
+                registrar(execucao, "CTX_RESTORE", tempoAtual, tempoAtual);
                 execucao.evento = EventoNucleo::PRONTO_PARA_PASSO;
             }
         }
 
         // Cada nucleo inicia no maximo um passo por instante; o resultado
         // funcional do passo e conhecido agora, mas seu custo termina depois.
+        const auto concluidosAntesDosPassos = processosConcluidos;
         for (size_t indiceNucleo = 0; indiceNucleo < nucleos.size();
              ++indiceNucleo) {
             ExecucaoNucleo& execucao = nucleos[indiceNucleo];
@@ -315,6 +337,9 @@ ResultadoSimulacao Simulador::executarLote(
                 iniciarPasso(execucao);
             }
         }
+
+        // Um aborto pode liberar o nucleo e a MMU neste mesmo ciclo.
+        if (processosConcluidos != concluidosAntesDosPassos) continue;
 
         uint64_t proximoEvento = numeric_limits<uint64_t>::max();
         bool haAcessoPendente = false;
@@ -355,9 +380,15 @@ ResultadoSimulacao Simulador::executarLote(
                 }
                 PCB& processo = resultado.processos[execucao.processo];
                 processo.ciclosStall += static_cast<uint32_t>(duracao);
+                registrar(execucao, "STALL_MMU", tempoAtual, proximoEvento);
                 execucao.nucleo->registrarStallMMU(
                     static_cast<uint32_t>(duracao));
             }
+        }
+        for (const auto& execucao : nucleos) {
+            if (execucao.evento == EventoNucleo::OCIOSO)
+                resultado.eventos.push_back({tempoAtual, proximoEvento,
+                    execucao.nucleo->getIdentificador(), 0, "OCIOSO"});
         }
         ClockCore::avancarTempo(static_cast<uint32_t>(duracao));
         tempoAtual = proximoEvento;
@@ -390,14 +421,18 @@ ResultadoSimulacao Simulador::executarLote(
                 PCB& processo = resultado.processos[solicitacao.processo];
                 ++processo.ciclosStall;
                 ++processo.ciclosContencaoBarramento;
+                registrar(solicitacao, "STALL_BARRAMENTO", tempoAtual - 1, tempoAtual);
                 solicitacao.nucleo->registrarStallBarramento(1);
             }
 
             ExecucaoNucleo& atendido = nucleos[nucleoAtendido];
             --atendido.acessosBarramentoRestantes;
+            registrar(atendido, "EXEC", tempoAtual - 1, tempoAtual);
             proximoNucleoBarramento = (nucleoAtendido + 1) % nucleos.size();
             if (atendido.acessosBarramentoRestantes == 0) {
                 atendido.terminaEm = tempoAtual + atendido.ciclosStallPosteriores;
+                if (atendido.ciclosStallPosteriores)
+                    registrar(atendido, "STALL_FALTA_PAGINA", tempoAtual, atendido.terminaEm);
             }
         }
 
@@ -414,6 +449,7 @@ ResultadoSimulacao Simulador::executarLote(
                 PCB& processo = resultado.processos[execucao.processo];
                 execucao.nucleo->restaurarContexto(processo.contexto);
                 execucao.evento = EventoNucleo::PRONTO_PARA_PASSO;
+                registrar(execucao, "CTX_RESTORE", tempoAtual, tempoAtual);
                 continue;
             }
 
@@ -427,10 +463,12 @@ ResultadoSimulacao Simulador::executarLote(
             }
             if (processo.halt) {
                 finalizarProcesso(execucao);
-            } else if (config.modo == ModoExecucao::PREEMPTIVO &&
+            } else if (!execucao.passoTeveFaltaPagina && config.modo == ModoExecucao::PREEMPTIVO &&
                        execucao.ciclosQuantum >= config.quantum &&
                        !filaProntos.empty()) {
                 processo.estado = EstadoProcesso::PRONTO;
+                registrar(execucao, "PREEMPT", tempoAtual, tempoAtual);
+                registrar(execucao, "CTX_SAVE", tempoAtual, tempoAtual);
                 filaProntos.push_back(execucao.processo);
                 execucao.nucleo->tornarOcioso();
                 execucao.evento = EventoNucleo::OCIOSO;
@@ -441,6 +479,10 @@ ResultadoSimulacao Simulador::executarLote(
         }
     }
 
+    stable_sort(resultado.eventos.begin(), resultado.eventos.end(),
+                [](const EventoSimulacao& a, const EventoSimulacao& b) {
+                    return a.ciclo < b.ciclo;
+                });
     resultado.makespan = static_cast<uint32_t>(tempoAtual);
     resultado.contadoresNucleos.reserve(nucleos.size());
     for (ExecucaoNucleo& execucao : nucleos) {

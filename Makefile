@@ -28,6 +28,7 @@ COMMON_SRCS := \
     $(SRC_DIR)/escalonador.cpp \
     $(SRC_DIR)/substituicao.cpp \
     $(SRC_DIR)/simulador.cpp \
+    $(SRC_DIR)/logger.cpp \
     $(SRC_DIR)/nucleo.cpp \
     $(SRC_DIR)/memoria.cpp \
     $(SRC_DIR)/mmu.cpp \
@@ -68,6 +69,17 @@ TEST_MMU_PAGINADA_BIN := $(BUILD_DIR)/test_mmu_paginada
 
 # Target padrão
 all: $(TARGET)
+
+$(MAIN_OBJ) $(BUILD_DIR)/src/simulador.o $(BUILD_DIR)/src/logger.o $(BUILD_DIR)/tests/teste_simulador.o: src/simulador.hpp
+
+# Atualiza a revisão registrada mesmo em builds incrementais após um commit.
+REVISAO := $(shell git rev-parse --verify HEAD 2>/dev/null || echo desconhecida)
+$(BUILD_DIR)/src/logger.o: CXXFLAGS += -DREVISAO_GIT='"$(REVISAO)"'
+$(BUILD_DIR)/src/logger.o: $(BUILD_DIR)/revisao-$(REVISAO)
+$(BUILD_DIR)/revisao-$(REVISAO):
+	@mkdir -p $(BUILD_DIR)
+	@rm -f $(BUILD_DIR)/revisao-*
+	@touch $@
 
 # ------------------------------------------------------------------------------
 # Regra de Ligação do Executável Principal
@@ -266,6 +278,11 @@ test_mmu_paginada: $(TEST_MMU_PAGINADA_BIN)
 	@./$(TEST_MMU_PAGINADA_BIN)
 
 # Executa todos os testes
+.PHONY: test_logger
+test_logger: $(TARGET)
+	python3 tests/teste_logger.py
+
+test: test_logger
 test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_mmu test_mmu_paginada test_pcb test_config test_nucleo test_escalonadores test_substituicao test_simulador
 	@echo ""
 	@echo "=========================================="

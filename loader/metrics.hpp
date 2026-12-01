@@ -5,6 +5,8 @@
 #include <string>
 #include <cstdint>
 
+using namespace std;
+
 /**
  * MetricsTracker - Coleta métricas de telemetria da CPU, Memória e Disco por Job
  * Integrante responsável: Integrante 3
@@ -14,7 +16,7 @@ private:
     static JobMetrics metricasAtuais;
 
 public:
-    static void iniciarJob(int id, const std::string& nome);
+    static void iniciarJob(int id, const string& nome);
     static void registrarInstrucao(uint32_t qtd = 1);
     static void registrarAcessoRAM(uint32_t qtd = 1);
     static void registrarAcessoDisco(uint32_t qtd = 1);

@@ -10,6 +10,8 @@
 #include <iostream>
 #include <ostream>
 
+using namespace std;
+
 /**
  * ============================================================================
  * @brief Unidade Central de Processamento (CPU)
@@ -46,12 +48,12 @@ public:
      * @brief step - Executa um ciclo completo de instrução.
      * A CPU delega inteiramente o ciclo (Busca, Decodificação, Execução) à
      * Unidade de Controle, fornecendo a ela o RegisterBank e a ULA.
-     * @throws std::runtime_error se a UC encontrar um opcode desconhecido.
+     * @throws runtime_error se a UC encontrar um opcode desconhecido.
      */
     ResultadoPasso step(int pid);
 
     /** Exibe o estado atual da CPU (PC, IR e registradores) em qualquer stream */
-    void imprimirEstado(std::ostream& out = std::cout) const;
+    void imprimirEstado(ostream& out = cout) const;
 
     /** Acesso ao Banco de Registradores */
     RegisterBank& getRegisterBank();

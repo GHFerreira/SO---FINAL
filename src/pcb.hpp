@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <string>
 
+using namespace std;
+
 enum class EstadoProcesso {
     NOVO,
     PRONTO,
@@ -16,7 +18,7 @@ enum class EstadoProcesso {
 
 struct PCB {
     int pid = 0;
-    std::string nome;
+    string nome;
     int prioridade = 0;
     uint32_t burstEstimado = 0;
     uint32_t tempoChegada = 0;
@@ -45,14 +47,14 @@ struct PCB {
     uint32_t substituicoesPagina = 0;
 
     PCB();
-    PCB(int idProcesso, const std::string& nomeProcesso, int prio = 0, uint32_t burst = 0);
+    PCB(int idProcesso, const string& nomeProcesso, int prio = 0, uint32_t burst = 0);
 
     void resetarContadores();
     void salvarContexto(const RegisterBank& bancoRegistradores, bool estadoHalt = false);
     void restaurarContexto(RegisterBank& bancoRegistradores) const;
     uint32_t calcularTempoRetorno() const;
 
-    static std::string estadoParaTexto(EstadoProcesso est);
+    static string estadoParaTexto(EstadoProcesso est);
 };
 
 #endif // PCB_HPP

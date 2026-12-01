@@ -5,6 +5,8 @@
 #include <unordered_map>
 #include <cstdint>
 
+using namespace std;
+
 /**
  * ============================================================================
  * @brief Tabela de Símbolos para Mapeamento Bidirecional de Registradores
@@ -36,8 +38,8 @@ public:
     };
 
 private:
-    std::unordered_map<std::string, uint8_t> nameToIndex; ///< Mapeamento Nome -> Índice
-    std::unordered_map<uint8_t, std::string> indexToName; ///< Mapeamento Reverso Índice -> Nome Canônico
+    unordered_map<string, uint8_t> nameToIndex; ///< Mapeamento Nome -> Índice
+    unordered_map<uint8_t, string> indexToName; ///< Mapeamento Reverso Índice -> Nome Canônico
 
     /**
      * @brief Higieniza e normaliza uma string de registrador.
@@ -46,7 +48,7 @@ private:
      * @param str String bruta a ser normalizada (ex: "  r0, ").
      * @return String normalizada em maiúsculas (ex: "R0").
      */
-    static std::string sanitizeAndUpper(const std::string& str);
+    static string sanitizeAndUpper(const string& str);
 
 public:
     /**
@@ -60,24 +62,24 @@ public:
      * @brief Obtém o índice/código numérico do registrador a partir do nome textual.
      * @param regName Nome textual do registrador (ex: "R0", "r0", "$r0", "PC", "IR").
      * @return Código numérico correspondente (0 a 7 para gerais; 100 para PC; 101 para IR).
-     * @throws std::invalid_argument Se o nome do registrador não for reconhecido.
+     * @throws invalid_argument Se o nome do registrador não for reconhecido.
      */
-    uint8_t getIndex(const std::string& regName) const;
+    uint8_t getIndex(const string& regName) const;
 
     /**
      * @brief Obtém o nome canônico do registrador a partir de seu código numérico.
      * @param index Código numérico do registrador (0..7, 100, 101).
      * @return Nome canônico formatado (ex: "R0", "R7", "PC", "IR").
-     * @throws std::out_of_range Se o código numérico for inválido.
+     * @throws out_of_range Se o código numérico for inválido.
      */
-    std::string getName(uint8_t index) const;
+    string getName(uint8_t index) const;
 
     /**
      * @brief Verifica se uma string corresponde a um nome de registrador válido.
      * @param regName Nome textual a ser testado.
      * @return true se o registrador existir na tabela; false caso contrário.
      */
-    bool isValidName(const std::string& regName) const;
+    bool isValidName(const string& regName) const;
 
     /**
      * @brief Verifica se um código numérico corresponde a um registrador válido (geral ou especial).

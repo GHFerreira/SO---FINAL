@@ -1,0 +1,3 @@
+core,ciclos_exec,ciclos_stall,ciclos_ctx,ciclos_ocioso,utilizacao,eficiencia
+0,38,1404,0,0,1,0.0263522884882
+1,12,1328,0,102,0.929264909847,0.0089552238806

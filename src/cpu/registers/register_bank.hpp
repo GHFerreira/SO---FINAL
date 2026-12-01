@@ -9,6 +9,8 @@
 #include <iostream>
 #include <ostream>
 
+using namespace std;
+
 /**
  * ============================================================================
  * @brief Estrutura de Contexto da CPU (CPUContext)
@@ -23,7 +25,7 @@
  *   restaura os registradores do próximo processo escalonado.
  */
 struct CPUContext {
-    std::array<uint16_t, 8> R; ///< Registradores de uso geral R0 a R7 (16 bits cada)
+    array<uint16_t, 8> R; ///< Registradores de uso geral R0 a R7 (16 bits cada)
     uint16_t PC;               ///< Program Counter (Contador de Programa)
     uint16_t IR;               ///< Instruction Register (Registrador de Instrução)
 };
@@ -53,7 +55,7 @@ public:
 
 private:
     // --- Memória Interna de Registradores ---
-    std::array<uint16_t, NUM_REGISTERS> R; ///< Vetor estático de 8 registradores gerais (R0..R7)
+    array<uint16_t, NUM_REGISTERS> R; ///< Vetor estático de 8 registradores gerais (R0..R7)
     uint16_t PC;                           ///< Program Counter (Endereço da próxima instrução)
     uint16_t IR;                           ///< Instruction Register (Instrução atual)
 
@@ -72,7 +74,7 @@ public:
      * @brief Lê o valor armazenado em um registrador de uso geral.
      * @param index Índice do registrador (0 a 7, correspondendo a R0 a R7).
      * @return Valor de 16 bits armazenado no registrador.
-     * @throws std::out_of_range Se o índice for inválido (index >= 8).
+     * @throws out_of_range Se o índice for inválido (index >= 8).
      */
     uint16_t read(size_t index) const;
 
@@ -80,7 +82,7 @@ public:
      * @brief Escreve um valor de 16 bits em um registrador de uso geral.
      * @param index Índice do registrador (0 a 7, correspondendo a R0 a R7).
      * @param value Valor de 16 bits a ser gravado.
-     * @throws std::out_of_range Se o índice for inválido (index >= 8).
+     * @throws out_of_range Se o índice for inválido (index >= 8).
      */
     void write(size_t index, uint16_t value);
 
@@ -145,18 +147,18 @@ public:
     void setContext(const CPUContext& ctx) noexcept;
 
     /**
-     * @brief Retorna uma cópia dos 8 registradores gerais em um std::vector.
+     * @brief Retorna uma cópia dos 8 registradores gerais em um vector.
      * Método de conveniência e compatibilidade com interfaces dinâmicas.
      * @return Vetor de tamanho 8 com os valores de R0 a R7.
      */
-    std::vector<uint16_t> getRegistersSnapshot() const;
+    vector<uint16_t> getRegistersSnapshot() const;
 
     /**
      * @brief Carrega os registradores de uso geral a partir de um snapshot em vetor.
      * @param snapshot Vetor contendo exatamente 8 valores de 16 bits.
-     * @throws std::invalid_argument Se o vetor não contiver exatamente 8 elementos.
+     * @throws invalid_argument Se o vetor não contiver exatamente 8 elementos.
      */
-    void loadRegistersSnapshot(const std::vector<uint16_t>& snapshot);
+    void loadRegistersSnapshot(const vector<uint16_t>& snapshot);
 
     // ========================================================================
     // --- Saída e Diagnóstico Formato Padrão ---
@@ -167,12 +169,12 @@ public:
      * 
      * Formata no padrão exigido pela especificação:
      * - Valores hexadecimais com 4 dígitos maiúsculos (ex: 0x000F).
-     * - Suporta qualquer stream de saída (std::cout para console, std::ofstream para output.dat).
+     * - Suporta qualquer stream de saída (cout para console, ofstream para output.dat).
      * - Restaura o estado original de formatação do stream ao finalizar.
      * 
-     * @param out Fluxo de saída de destino (padrão: std::cout).
+     * @param out Fluxo de saída de destino (padrão: cout).
      */
-    void imprimirEstado(std::ostream& out = std::cout) const;
+    void imprimirEstado(ostream& out = cout) const;
 };
 
 #endif // REGISTER_BANK_HPP
