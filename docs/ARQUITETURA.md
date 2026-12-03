@@ -44,10 +44,5 @@ O burst vem da diretiva `.burst` ou da quantidade de instruções do arquivo. A 
 
 O padrão da CLI é um núcleo, FCFS não preemptivo, quantum 1, troca de custo zero, quatro bits de offset, oito frames, FIFO e contenção de barramento desligada. A baseline histórica e os testes com MMU base-limite preservam referências das fases anteriores. A execução paginada acrescenta o custo das faltas e das repetições.
 
-## Da simulação aos relatórios
-
-O motor registra despachos, preempções, términos, faltas, substituições e intervalos de uso de cada núcleo. Ao final, ordena os eventos por ciclo, preservando a ordem de registro nos empates. Os contadores dos PCBs e dos núcleos alimentam os relatórios agregados. O validador em Python percorre os eventos para conferir esses agregados por outro caminho.
-
-O Logger recebe a configuração, a lista de arquivos em ordem e o resultado do lote. O identificador da pasta é um hash FNV-1a de 64 bits da configuração serializada, incluindo revisão base do build, nomes e hashes dos jobs. O Makefile obtém o commit por Git. Alterações locais ainda sem commit não recebem uma revisão própria. O Logger prepara os seis arquivos em uma pasta temporária e publica o conjunto por renomeação. Se a pasta de destino já existir, verifica se os arquivos são idênticos antes de reutilizá-la.
 
 As fórmulas, unidades, dois exemplos numéricos e comandos de conferência estão em [Métricas do simulador](METRICAS.md).

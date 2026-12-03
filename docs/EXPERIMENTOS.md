@@ -73,14 +73,3 @@ Para regenerar as figuras do consolidado existente, execute `make plots`. Os PDF
 O repositório guarda `results/matriz.csv` e os 14 arquivos em `results/figuras/`.
 As pastas detalhadas e as execuções avulsas são ignoradas e podem ser regeneradas
 com `make experiments`. As pastas locais já existentes são preservadas.
-
-`docs/REVISAO_EXPERIMENTOS` contém a revisão base do código usado na entrega.
-Ao executar `make experiments` ou `make experiments_quick`, o Makefile utiliza
-essa revisão no logger. Assim, o commit posterior que acrescenta o consolidado
-e as figuras mantém a mesma identificação do código experimental.
-
-`docs/REPRODUCAO.json` registra as versões, hashes e resultado da conferência
-da entrega. A repetição byte a byte usa o mesmo ambiente e a revisão registrada.
-Uma mudança de compilador pode mudar o hash do executável e os IDs, mesmo com
-resultados numéricos iguais. Ao mudar o código experimental, atualize a revisão
-registrada e refaça a validação.

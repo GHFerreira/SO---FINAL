@@ -1,6 +1,6 @@
 # Métricas do simulador
 
-O relógio mede ciclos simulados. A preparação custa 50 ciclos de disco por job admitido. Depois da preparação, todos os processos estão prontos e o escalonamento começa no ciclo zero. Um arquivo ignorado pelo carregador pode aparecer na configuração sem receber uma linha em processos.csv.
+O clock mede ciclos simulados. A preparação custa 50 ciclos de disco por job admitido. Depois da preparação, todos os processos estão prontos e o escalonamento começa no ciclo zero. Um arquivo ignorado pelo carregador pode aparecer na configuração sem receber uma linha em processos.csv.
 
 ## Arquivos de uma execução
 
@@ -50,16 +50,13 @@ O núcleo acumula 40 ciclos úteis e 150 de stall. O makespan é 190 e o tempo t
 
 Com o mesmo lote em dois núcleos, dois frames, LRU e dois bits de offset, o PID 2 sofre nove faltas. Seus 1.328 ciclos de stall se dividem em 450 por faltas próprias e 878 aguardando a MMU. Os três jobs concluem no ciclo 1.442, com 28 faltas e 26 substituições no total.
 
-## Reproduzir no WSL
-
-A partir da raiz, execute `make && make run`. Passe a pasta impressa na linha `Resultados em` ao comando abaixo, substituindo `ID` pelo identificador real.
+## Reprodução
 
 ```sh
 python3 scripts/validar_metricas.py results/ID
 ```
 
-Para o segundo cenário, execute `./simulador --cores 2 --bits-offset 2 --frames 2 --replacement lru` e confira a pasta desse lote com o mesmo comando. O verificador reconstrói os tempos, totais e médias pelos eventos e usa a configuração para o número de núcleos, a carga e os custos. Exige igualdade para inteiros e tolerância relativa de 1e-10 para frações gravadas com 12 algarismos significativos.
+Para o segundo cenário, `./simulador --cores 2 --bits-offset 2 --frames 2 --replacement lru` e confira a pasta desse lote com o mesmo comando. O verificador reconstrói os tempos, totais e médias pelos eventos e usa a configuração para o número de núcleos, a carga e os custos. Exige igualdade para inteiros e tolerância relativa de 1e-10 para frações gravadas com 12 algarismos significativos.
 
-Um passo abortado pode ter feito uma leitura antes de lançar a exceção, sem devolver a duração à CPU. Nesse caso, o número exato de hits do PID vem da MMU. O verificador confere as somas e a taxa de falta desse PID usando o valor de hits publicado. Para os PIDs finalizados normalmente, o número de hits também é reconstruído pela duração de EXEC (um ciclo por acesso).
 
 `make test_logger` gera lotes temporários e testa o verificador, incluindo um resumo adulterado que deve ser rejeitado. `make test` executa a suíte completa.
