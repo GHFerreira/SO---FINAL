@@ -64,7 +64,8 @@ string configuracao(const Config& c, const vector<string>& arquivos) {
       << ",\n  \"replacement\": \"" << (c.substituicao == PoliticaSubstituicao::FIFO ? "fifo" : "lru") << '"'
       << ",\n  \"bus_contention\": " << boolalpha << c.contencaoBarramento
       << ",\n  \"custo_ram\": 1,\n  \"custo_carga_job\": 50,\n  \"custo_falta\": 50,"
-      << "\n  \"semente\": null,\n  \"commit_base\": \"" << REVISAO_GIT << "\",\n  \"carga\": [";
+      << "\n  \"semente\": " << (c.semente ? to_string(*c.semente) : "null")
+      << ",\n  \"commit_base\": \"" << REVISAO_GIT << "\",\n  \"carga\": [";
     for (size_t i = 0; i < arquivos.size(); ++i) {
         ifstream entrada(arquivos[i], ios::binary);
         string hash = "null";

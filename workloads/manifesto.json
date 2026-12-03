@@ -1,0 +1,679 @@
+{
+  "versao": 1,
+  "semente": 42,
+  "quantidade": 24,
+  "jobs": [
+    {
+      "pid": 1,
+      "arquivo": "jobs/job_01_memoria_dispersa_curto.txt",
+      "arquivo_baseline": "baseline/job_01_memoria_dispersa_curto.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "curto",
+      "repeticoes": 2,
+      "prioridade": 4,
+      "sha256": "8b4d71efb28c3f0382cb60103522bd6cc4a211612fc6c56b634e2730c3c967d2",
+      "esperado": {
+        "instrucoes": 42,
+        "acessos_sem_faltas": 66,
+        "clock_baseline": 116,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          8,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 8
+      }
+    },
+    {
+      "pid": 2,
+      "arquivo": "jobs/job_02_calculo_curto.txt",
+      "arquivo_baseline": "baseline/job_02_calculo_curto.txt",
+      "perfil": "calculo",
+      "porte": "curto",
+      "repeticoes": 2,
+      "prioridade": 1,
+      "sha256": "d5484f5130a88f46a9fe70bde824ab3e174dfad1b6d25e0c9babb37ae37086c9",
+      "esperado": {
+        "instrucoes": 34,
+        "acessos_sem_faltas": 42,
+        "clock_baseline": 92,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 3,
+      "arquivo": "jobs/job_03_memoria_local_curto.txt",
+      "arquivo_baseline": "baseline/job_03_memoria_local_curto.txt",
+      "perfil": "memoria_local",
+      "porte": "curto",
+      "repeticoes": 2,
+      "prioridade": 5,
+      "sha256": "aa8e22a20dd1637c15f9fa883b9b0b7af5c4e9c224c1408dead24d2ec052d018",
+      "esperado": {
+        "instrucoes": 42,
+        "acessos_sem_faltas": 66,
+        "clock_baseline": 116,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          8,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 8
+      }
+    },
+    {
+      "pid": 4,
+      "arquivo": "jobs/job_04_memoria_dispersa_medio.txt",
+      "arquivo_baseline": "baseline/job_04_memoria_dispersa_medio.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "medio",
+      "repeticoes": 11,
+      "prioridade": 5,
+      "sha256": "cbdd3dc03783e82d58db51f79ed80c8757f89dea4e28431303efa3cc1957da5d",
+      "esperado": {
+        "instrucoes": 204,
+        "acessos_sem_faltas": 318,
+        "clock_baseline": 368,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          44,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 44
+      }
+    },
+    {
+      "pid": 5,
+      "arquivo": "jobs/job_05_memoria_local_longo.txt",
+      "arquivo_baseline": "baseline/job_05_memoria_local_longo.txt",
+      "perfil": "memoria_local",
+      "porte": "longo",
+      "repeticoes": 43,
+      "prioridade": 2,
+      "sha256": "79a4e6a20411639802d646528132727819d4a632f8469c05cca71277791123d9",
+      "esperado": {
+        "instrucoes": 780,
+        "acessos_sem_faltas": 1214,
+        "clock_baseline": 1264,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          172,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 172
+      }
+    },
+    {
+      "pid": 6,
+      "arquivo": "jobs/job_06_memoria_dispersa_medio.txt",
+      "arquivo_baseline": "baseline/job_06_memoria_dispersa_medio.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "medio",
+      "repeticoes": 11,
+      "prioridade": 4,
+      "sha256": "d4d1631d1b34af4f46b25f632b8a752d369743cf3deb71b39fc47d78a5815785",
+      "esperado": {
+        "instrucoes": 204,
+        "acessos_sem_faltas": 318,
+        "clock_baseline": 368,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          44,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 44
+      }
+    },
+    {
+      "pid": 7,
+      "arquivo": "jobs/job_07_calculo_longo.txt",
+      "arquivo_baseline": "baseline/job_07_calculo_longo.txt",
+      "perfil": "calculo",
+      "porte": "longo",
+      "repeticoes": 43,
+      "prioridade": 1,
+      "sha256": "7e15aab352c1d55bf3133cde2e519d94f95f10b37cc4475da010ee902eeaf0f4",
+      "esperado": {
+        "instrucoes": 608,
+        "acessos_sem_faltas": 698,
+        "clock_baseline": 748,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          344,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 344
+      }
+    },
+    {
+      "pid": 8,
+      "arquivo": "jobs/job_08_memoria_local_medio.txt",
+      "arquivo_baseline": "baseline/job_08_memoria_local_medio.txt",
+      "perfil": "memoria_local",
+      "porte": "medio",
+      "repeticoes": 12,
+      "prioridade": 2,
+      "sha256": "242f1c31372c716acc2f7507624b780da28836da508f82a4f078ac692d75a559",
+      "esperado": {
+        "instrucoes": 222,
+        "acessos_sem_faltas": 346,
+        "clock_baseline": 396,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          48,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 48
+      }
+    },
+    {
+      "pid": 9,
+      "arquivo": "jobs/job_09_memoria_local_longo.txt",
+      "arquivo_baseline": "baseline/job_09_memoria_local_longo.txt",
+      "perfil": "memoria_local",
+      "porte": "longo",
+      "repeticoes": 35,
+      "prioridade": 4,
+      "sha256": "a5e26734b45e6d732cb637659c8747687b0c7ce7e9f2f7dc007dedc10101cfd4",
+      "esperado": {
+        "instrucoes": 636,
+        "acessos_sem_faltas": 990,
+        "clock_baseline": 1040,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          140,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 140
+      }
+    },
+    {
+      "pid": 10,
+      "arquivo": "jobs/job_10_memoria_dispersa_longo.txt",
+      "arquivo_baseline": "baseline/job_10_memoria_dispersa_longo.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "longo",
+      "repeticoes": 44,
+      "prioridade": 5,
+      "sha256": "b971de46941dfef4a751cf396a3ae6ee65a9263aa4f765904c3b2ff95151a650",
+      "esperado": {
+        "instrucoes": 798,
+        "acessos_sem_faltas": 1242,
+        "clock_baseline": 1292,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          176,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 176
+      }
+    },
+    {
+      "pid": 11,
+      "arquivo": "jobs/job_11_memoria_local_curto.txt",
+      "arquivo_baseline": "baseline/job_11_memoria_local_curto.txt",
+      "perfil": "memoria_local",
+      "porte": "curto",
+      "repeticoes": 4,
+      "prioridade": 3,
+      "sha256": "eba565afda817a1a077ea873b26c879c421bf90358a32965517d23063bff1a7e",
+      "esperado": {
+        "instrucoes": 78,
+        "acessos_sem_faltas": 122,
+        "clock_baseline": 172,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 12,
+      "arquivo": "jobs/job_12_calculo_curto.txt",
+      "arquivo_baseline": "baseline/job_12_calculo_curto.txt",
+      "perfil": "calculo",
+      "porte": "curto",
+      "repeticoes": 2,
+      "prioridade": 5,
+      "sha256": "921c9f17a64dd2e73986b1839c21fccca02ed23f8cdcef2a3a034dbdc6781887",
+      "esperado": {
+        "instrucoes": 34,
+        "acessos_sem_faltas": 42,
+        "clock_baseline": 92,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 13,
+      "arquivo": "jobs/job_13_memoria_dispersa_curto.txt",
+      "arquivo_baseline": "baseline/job_13_memoria_dispersa_curto.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "curto",
+      "repeticoes": 4,
+      "prioridade": 1,
+      "sha256": "5fc0e9a72db156937c50f6488d95f5edaa5b109b6bb1ae16efe6bfac3393a4fd",
+      "esperado": {
+        "instrucoes": 78,
+        "acessos_sem_faltas": 122,
+        "clock_baseline": 172,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 14,
+      "arquivo": "jobs/job_14_calculo_medio.txt",
+      "arquivo_baseline": "baseline/job_14_calculo_medio.txt",
+      "perfil": "calculo",
+      "porte": "medio",
+      "repeticoes": 11,
+      "prioridade": 5,
+      "sha256": "4f509f1d635576592127c2c9814bdbe23b9881f2798f54d57f62a963910a4332",
+      "esperado": {
+        "instrucoes": 160,
+        "acessos_sem_faltas": 186,
+        "clock_baseline": 236,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          88,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 88
+      }
+    },
+    {
+      "pid": 15,
+      "arquivo": "jobs/job_15_memoria_local_medio.txt",
+      "arquivo_baseline": "baseline/job_15_memoria_local_medio.txt",
+      "perfil": "memoria_local",
+      "porte": "medio",
+      "repeticoes": 14,
+      "prioridade": 1,
+      "sha256": "a3fd99845f1a492c56d0e1543c623e760803861926a8219bccad17067c90f7c1",
+      "esperado": {
+        "instrucoes": 258,
+        "acessos_sem_faltas": 402,
+        "clock_baseline": 452,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          56,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 56
+      }
+    },
+    {
+      "pid": 16,
+      "arquivo": "jobs/job_16_calculo_medio.txt",
+      "arquivo_baseline": "baseline/job_16_calculo_medio.txt",
+      "perfil": "calculo",
+      "porte": "medio",
+      "repeticoes": 13,
+      "prioridade": 2,
+      "sha256": "64a49edd2b2eff197d789f46898be937f6f9d6e285112e65314f5af2e8a7e3bd",
+      "esperado": {
+        "instrucoes": 188,
+        "acessos_sem_faltas": 218,
+        "clock_baseline": 268,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          104,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 104
+      }
+    },
+    {
+      "pid": 17,
+      "arquivo": "jobs/job_17_calculo_medio.txt",
+      "arquivo_baseline": "baseline/job_17_calculo_medio.txt",
+      "perfil": "calculo",
+      "porte": "medio",
+      "repeticoes": 14,
+      "prioridade": 2,
+      "sha256": "197d8a54abdb9c8224c910c804170971659142a3d51d388b6453d1b9f4151005",
+      "esperado": {
+        "instrucoes": 202,
+        "acessos_sem_faltas": 234,
+        "clock_baseline": 284,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          112,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 112
+      }
+    },
+    {
+      "pid": 18,
+      "arquivo": "jobs/job_18_calculo_longo.txt",
+      "arquivo_baseline": "baseline/job_18_calculo_longo.txt",
+      "perfil": "calculo",
+      "porte": "longo",
+      "repeticoes": 37,
+      "prioridade": 2,
+      "sha256": "f9e5b575812c041255333f9f5e74c3ab1689ec629f4a10979fbb72d79521c78d",
+      "esperado": {
+        "instrucoes": 524,
+        "acessos_sem_faltas": 602,
+        "clock_baseline": 652,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          296,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 296
+      }
+    },
+    {
+      "pid": 19,
+      "arquivo": "jobs/job_19_calculo_curto.txt",
+      "arquivo_baseline": "baseline/job_19_calculo_curto.txt",
+      "perfil": "calculo",
+      "porte": "curto",
+      "repeticoes": 2,
+      "prioridade": 1,
+      "sha256": "d5484f5130a88f46a9fe70bde824ab3e174dfad1b6d25e0c9babb37ae37086c9",
+      "esperado": {
+        "instrucoes": 34,
+        "acessos_sem_faltas": 42,
+        "clock_baseline": 92,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 20,
+      "arquivo": "jobs/job_20_memoria_dispersa_longo.txt",
+      "arquivo_baseline": "baseline/job_20_memoria_dispersa_longo.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "longo",
+      "repeticoes": 33,
+      "prioridade": 3,
+      "sha256": "c116535048d61d6a83a9e5ccd328d85e4cf61c88b7ba0ce6a6af4b4c210877af",
+      "esperado": {
+        "instrucoes": 600,
+        "acessos_sem_faltas": 934,
+        "clock_baseline": 984,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          132,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 132
+      }
+    },
+    {
+      "pid": 21,
+      "arquivo": "jobs/job_21_memoria_local_curto.txt",
+      "arquivo_baseline": "baseline/job_21_memoria_local_curto.txt",
+      "perfil": "memoria_local",
+      "porte": "curto",
+      "repeticoes": 5,
+      "prioridade": 5,
+      "sha256": "261ff1f9a1078eb4488aec030570487952a656d0660dd7b553fd8f1a4def0d05",
+      "esperado": {
+        "instrucoes": 96,
+        "acessos_sem_faltas": 150,
+        "clock_baseline": 200,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          20,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 20
+      }
+    },
+    {
+      "pid": 22,
+      "arquivo": "jobs/job_22_memoria_dispersa_curto.txt",
+      "arquivo_baseline": "baseline/job_22_memoria_dispersa_curto.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "curto",
+      "repeticoes": 4,
+      "prioridade": 5,
+      "sha256": "e019a17fa8ddcf4fad0b729f72d51af191418d9e00acd6d7eeb40d354a4c6655",
+      "esperado": {
+        "instrucoes": 78,
+        "acessos_sem_faltas": 122,
+        "clock_baseline": 172,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          16,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 16
+      }
+    },
+    {
+      "pid": 23,
+      "arquivo": "jobs/job_23_memoria_dispersa_medio.txt",
+      "arquivo_baseline": "baseline/job_23_memoria_dispersa_medio.txt",
+      "perfil": "memoria_dispersa",
+      "porte": "medio",
+      "repeticoes": 14,
+      "prioridade": 1,
+      "sha256": "ec0f9979a2844d6ce0ddfa877877f4904b7f405479b066d80ba70f142194ee77",
+      "esperado": {
+        "instrucoes": 258,
+        "acessos_sem_faltas": 402,
+        "clock_baseline": 452,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          56,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 56
+      }
+    },
+    {
+      "pid": 24,
+      "arquivo": "jobs/job_24_memoria_local_medio.txt",
+      "arquivo_baseline": "baseline/job_24_memoria_local_medio.txt",
+      "perfil": "memoria_local",
+      "porte": "medio",
+      "repeticoes": 13,
+      "prioridade": 5,
+      "sha256": "65e137ea30269fcbc42a9149d2e41d152bd3153b68f04a16a6a8e32fcab18d2b",
+      "esperado": {
+        "instrucoes": 240,
+        "acessos_sem_faltas": 374,
+        "clock_baseline": 424,
+        "pc_logico": 10,
+        "ir": 61440,
+        "registradores": [
+          0,
+          1,
+          52,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "resultado": 52
+      }
+    }
+  ]
+}

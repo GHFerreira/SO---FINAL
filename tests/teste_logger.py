@@ -100,6 +100,10 @@ with TemporaryDirectory() as temporaria:
     assert all(p["status"] == "FINALIZADO" for p in linhas(repeticao, "processos"))
     validar_intervalos(repeticao)
 
+    semeado = executar(pasta, ["--seed", "42"])
+    assert json.loads((semeado / "config.json").read_text())["semente"] == 42
+    assert semeado != padrao
+
     executar(pasta, [], [pasta / "inexistente.txt"])
     # O resumo adulterado deve falhar mesmo se os outros cinco arquivos estiverem íntegros.
     caminho = padrao / "resumo.csv"

@@ -49,6 +49,9 @@ COMMON_SRCS := \
 COMMON_OBJS := $(patsubst %.cpp, $(BUILD_DIR)/%.o, $(COMMON_SRCS))
 MAIN_OBJ    := $(BUILD_DIR)/main.o
 
+-include $(COMMON_OBJS:.o=.d) $(MAIN_OBJ:.o=.d) $(wildcard $(BUILD_DIR)/tests/*.d $(BUILD_DIR)/src/cpu/test/*.d)
+.DEFAULT_GOAL := all
+
 # Objetos específicos para testes
 TEST_ULA_BIN     := $(BUILD_DIR)/test_ula
 TEST_REG_BIN     := $(BUILD_DIR)/test_registers
@@ -74,6 +77,11 @@ $(MAIN_OBJ) $(BUILD_DIR)/src/simulador.o $(BUILD_DIR)/src/logger.o $(BUILD_DIR)/
 
 # Atualiza a revisão registrada mesmo em builds incrementais após um commit.
 REVISAO := $(shell git rev-parse --verify HEAD 2>/dev/null || echo desconhecida)
+ifneq ($(filter experiments experiments_quick,$(MAKECMDGOALS)),)
+ifneq ($(wildcard docs/REVISAO_EXPERIMENTOS),)
+REVISAO := $(shell cat docs/REVISAO_EXPERIMENTOS)
+endif
+endif
 $(BUILD_DIR)/src/logger.o: CXXFLAGS += -DREVISAO_GIT='"$(REVISAO)"'
 $(BUILD_DIR)/src/logger.o: $(BUILD_DIR)/revisao-$(REVISAO)
 $(BUILD_DIR)/revisao-$(REVISAO):
@@ -95,7 +103,7 @@ $(TARGET): $(MAIN_OBJ) $(COMMON_OBJS)
 $(BUILD_DIR)/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	@echo "==> Compilando: $<"
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 # ------------------------------------------------------------------------------
 # Execução do Simulador (lote com os jobs padrão de tests/)
@@ -282,6 +290,33 @@ test_mmu_paginada: $(TEST_MMU_PAGINADA_BIN)
 test_logger: $(TARGET)
 	python3 tests/teste_logger.py
 
+.PHONY: workloads test_workloads
+workloads:
+	python3 scripts/gerar_workloads.py
+
+test_workloads: $(TARGET)
+	python3 tests/teste_workloads.py
+
+test: test_workloads
+
+.PHONY: experiments experiments_quick plots
+.PHONY: test_experiments
+test_experiments: $(TARGET) workloads
+	python3 tests/teste_experimentos.py
+
+test: test_experiments
+
+experiments: $(TARGET) workloads
+	python3 scripts/rodar_experimentos.py
+	python3 scripts/plot.py
+
+experiments_quick: $(TARGET) workloads
+	python3 scripts/rodar_experimentos.py --rapido --saida build/experimentos_rapidos
+	python3 scripts/plot.py --matriz build/experimentos_rapidos/matriz.csv --saida build/experimentos_rapidos/figuras
+
+plots:
+	python3 scripts/plot.py
+
 test: test_logger
 test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_mmu test_mmu_paginada test_pcb test_config test_nucleo test_escalonadores test_substituicao test_simulador
 	@echo ""
@@ -305,6 +340,12 @@ help:
 	@echo "  make                - Compila o simulador (loader + CPU modular)"
 	@echo "  make run            - Compila e executa o lote de jobs padrão"
 	@echo "  make test           - Compila e executa todas as suítes de teste"
+	@echo "  make workloads      - Gera os 24 jobs e o manifesto com semente 42"
+	@echo "  make experiments    - Executa a matriz completa e gera os graficos"
+	@echo "  make experiments_quick - Valida uma matriz reduzida em build/"
+	@echo "  make plots          - Gera graficos da matriz completa existente"
+	@echo "  make test_experiments - Confere retomada, determinismo e graficos"
+	@echo "  make test_workloads - Valida a carga na baseline e no simulador"
 	@echo "  make test_ula       - Executa apenas os testes unitários da ULA"
 	@echo "  make test_registers - Executa apenas os testes dos Registradores"
 	@echo "  make test_control_unit - Executa apenas os testes da Unidade de Controle"

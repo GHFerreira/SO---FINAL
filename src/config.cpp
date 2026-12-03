@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <limits>
+#include <stdexcept>
 
 using namespace std;
 
@@ -119,6 +120,19 @@ bool Config::analisarArgumentos(int argc, char* argv[], Config& config,
             if (!lerNumero(indice, argc, argv, valorInline, config.numeroNucleos,
                            erro, opcao) ||
                 !valorPositivo(config.numeroNucleos, erro, opcao)) return false;
+        } else if (opcao == "--seed") {
+            string valor;
+            if (!obterValor(indice, argc, argv, valorInline, valor, erro, opcao))
+                return false;
+            try {
+                size_t lidos = 0;
+                int64_t numero = stoll(valor, &lidos);
+                if (lidos != valor.size()) throw invalid_argument("semente");
+                config.semente = numero;
+            } catch (...) {
+                erro = "--seed deve ser um inteiro de 64 bits.";
+                return false;
+            }
         } else if (opcao == "--quantum") {
             if (!lerNumero(indice, argc, argv, valorInline, config.quantum,
                            erro, opcao) ||
@@ -214,6 +228,7 @@ string Config::textoAjuda() {
            "  --policy P            fcfs, sjn, rr ou priority (padrao: fcfs)\n"
            "  --mode M              non-preemptive ou preemptive (padrao: non-preemptive)\n"
            "  --quantum N           quantum em ciclos (padrao: 1)\n"
+           "  --seed N              registra a semente da carga nos resultados\n"
            "  --ctx-cost N          custo da troca de contexto (padrao: 0)\n"
            "  --bits-offset N       bits de deslocamento, de 1 a 8 (padrao: 4)\n"
            "  --frames N            quantidade de quadros (padrao: 8)\n"

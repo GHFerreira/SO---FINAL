@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <optional>
 
 using namespace std;
 
@@ -35,6 +36,7 @@ struct Config {
     PoliticaSubstituicao substituicao = PoliticaSubstituicao::FIFO;
     bool contencaoBarramento = false;
     bool ajudaSolicitada = false;
+    optional<int64_t> semente;
 
     static bool analisarArgumentos(int argc, char* argv[], Config& config,
                                    vector<string>& arquivosJobs,

@@ -1,0 +1,8 @@
+workloads/** text eol=lf
+*.py text eol=lf
+Makefile text eol=lf
+docs/REVISAO_EXPERIMENTOS text eol=lf
+results/matriz.csv text eol=lf
+*.png binary
+*.pdf binary
+baseline/simulador_baseline binary

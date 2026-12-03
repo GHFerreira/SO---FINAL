@@ -8,3 +8,17 @@ build/
 output.dat
 log/
 .agent/
+__pycache__/
+
+# Somente o consolidado e as figuras prontas são versionados em results/.
+/results/*
+!/results/matriz.csv
+!/results/figuras/
+/results/figuras/*
+!/results/figuras/*.png
+!/results/figuras/*.pdf
+
+# Documentação histórica preservada apenas no ambiente local.
+/docs/Pratica0.pdf
+/docs/SO_Documentação.pdf
+/tests/testes_memoria.md

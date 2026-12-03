@@ -6,7 +6,7 @@ O relógio mede ciclos simulados. A preparação custa 50 ciclos de disco por jo
 
 | Arquivo | Unidade de observação | Conteúdo |
 | --- | --- | --- |
-| `config.json` | Lote | Núcleos, política, modo, quantum, custo de contexto, paginação, contenção, custos de RAM e disco, revisão base e carga ordenada. Cada entrada da carga possui nome e hash do conteúdo. A semente é nula para os arquivos fornecidos diretamente. |
+| `config.json` | Lote | Núcleos, política, modo, quantum, custo de contexto, paginação, contenção, custos de RAM e disco, revisão base e carga ordenada. Cada entrada da carga possui nome e hash do conteúdo. A opção `--seed` registra a semente da carga. Quando omitida, a semente é nula. |
 | `eventos.csv` | Ponto ou intervalo de um núcleo | `ciclo,fim,core,pid,evento`. Núcleos começam em 0. PID 0 indica ociosidade. |
 | `processos.csv` | PID admitido | Nome, prioridade, burst estimado em instruções, fim, retorno, espera, execução, causas de stall, trocas recebidas, faltas e estado final. |
 | `nucleos.csv` | Núcleo configurado | Ciclos de execução, stall, contexto e ociosidade, utilização e eficiência. Inclui núcleos ociosos durante todo o lote. |

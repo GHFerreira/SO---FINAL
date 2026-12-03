@@ -174,6 +174,13 @@ int main() {
     testarPoliticasAceitas();
     testarModoPreemptivoPelaCLI();
     testarConfiguracoesDePaginacao();
+    Config configSemente;
+    vector<string> arquivos;
+    string erro;
+    assert(analisar({"simulador", "--seed", "-42"}, configSemente, arquivos, erro));
+    assert(configSemente.semente && *configSemente.semente == -42);
+    assert(!analisar({"simulador", "--seed", "42x"}, configSemente, arquivos, erro));
+    assert(!analisar({"simulador", "--seed", "9223372036854775808"}, configSemente, arquivos, erro));
     cout << "Todos os testes de Config passaram!\n";
     return 0;
 }
