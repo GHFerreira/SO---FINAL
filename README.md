@@ -83,7 +83,7 @@ com fila de prontos e memória física compartilhadas.
 Este projeto utiliza o **Make** para gerenciar o fluxo de build e testes.
 
 O ambiente de referência é Linux x86_64 no WSL. A baseline preservada é um
-executável Linux x86_64. São necessários Git, g++ com C++17, Make, Python 3
+executável Linux x86_64. São necessários Git, g++ com C++, Make, Python 3
 e Matplotlib. No Ubuntu, as dependências podem ser instaladas com os comandos abaixo.
 
 ```sh
@@ -112,7 +112,7 @@ make
 make run
 ```
 
-Para escolher os parâmetros e os jobs, use a CLI.
+Para escolher os parâmetros e os jobs:
 
 ```sh
 ./simulador --help
@@ -163,28 +163,15 @@ paginadas aprovadas, valida os resultados e gera `results/matriz.csv` e
 os 14 arquivos de figuras. A matriz usa quatro políticas, dois modos, até oito
 núcleos, FIFO/LRU, 4/8/32 frames e quantum 4/16/64 no modo preemptivo.
 
-O Git guarda o consolidado e as figuras. Os relatórios detalhados em
+Os relatórios detalhados em
 `results/execucoes/`, `results/baseline/` e pastas avulsas de execução são
-gerados localmente e ignorados. O executor verifica as pastas completas antes
-de reutilizá-las em uma retomada.
+gerados localmente e ignorados.
 
 `docs/REVISAO_EXPERIMENTOS` registra o commit base do código da entrega.
 Os alvos `experiments` e `experiments_quick` usam essa revisão na compilação do
 logger, permitindo reproduzir os identificadores após o commit dos resultados.
 As versões e os hashes de referência ficam em `docs/REPRODUCAO.json`.
 Com outro compilador, os hashes dos binários e os identificadores podem mudar.
-
-Para repetir a matriz sem reutilizar as execuções e comparar todos os relatórios,
-compile com a revisão registrada e execute o comando de conferência.
-
-```sh
-make REVISAO="$(cat docs/REVISAO_EXPERIMENTOS)"
-python3 scripts/rodar_experimentos.py --refazer
-make plots
-```
-
-As instruções completas e as duas definições de ganho estão em
-[EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
 ## Jobs
 
@@ -212,23 +199,3 @@ a quantidade dinâmica esperada, incluindo repetições dos laços.
 
 Consulte o [Manual da Máquina --- Assembly](docs/SO_ManualAssembly.pdf)
 para o formato completo dos programas e a codificação das instruções.
-
-## Colaboradores
-
-A revisão do enunciado em `SO - FINAL.pdf` confirmou os requisitos técnicos de
-lote estático, núcleos com memória compartilhada, endereço dividido em bloco e
-deslocamento, FIFO/LRU, quatro escalonadores, dois modos e registros de métricas.
-O objetivo usa o termo memória segmentada, enquanto os critérios descrevem
-fatiamento em bloco e deslocamento com substituição. O modelo implementado é
-paginação e está explicado em `docs/ARQUITETURA.md`.
-
-A entrega oficial também exige artigo IEEE com arquitetura, decisões,
-metodologia, fluxogramas dos módulos, pseudocódigos dos escalonadores e
-discussão dos gráficos multicore versus baseline. O artigo, o link público e
-as instruções de compilação na introdução devem ser entregues pelo AVA.
-O artigo e a submissão ao AVA ainda precisam ser concluídos.
-
- ![Contributors](https://readme-contribs.as93.net/contributors/msjujubr/OperationalSystem)
-
-
-------------------------------------------------------------------------
